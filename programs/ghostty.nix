@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   fishCommand =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "/run/current-system/sw/bin/fish --login --interactive"
     else "${pkgs.fish}/bin/fish --login --interactive";
 

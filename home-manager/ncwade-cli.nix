@@ -17,15 +17,6 @@ let
       ln -s "$out/bin/krew" "$out/bin/kubectl-krew"
     '';
   };
-  pipx = pkgs.pipx.overrideAttrs (oldAttrs: {
-    disabledTestPaths = (oldAttrs.disabledTestPaths or []) ++ [
-      "tests/test_inject.py"
-    ];
-    disabledTests = (oldAttrs.disabledTests or []) ++ [
-      "test_fix_package_name"
-      "test_parse_specifier_for_metadata"
-    ];
-  });
 in
 
 {
@@ -40,7 +31,10 @@ in
   ];
   home.stateVersion = "23.05";
   programs.home-manager.enable = true;
-  programs.nushell.enable = true;
+  programs.nushell = {
+    enable = true;
+    loadSessionVariables = true;
+  };
   home.packages = [
     pkgs.direnv
     pkgs.ripgrep
@@ -57,7 +51,7 @@ in
     pkgs.jq
     pkgs.k9s
     kubectlKrew
-    pipx
+    pkgs.pipx
     pkgs.kubectl
     pkgs.kubectl-cnpg
     pkgs.prettier

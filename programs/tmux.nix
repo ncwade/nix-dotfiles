@@ -3,7 +3,7 @@
   programs.tmux = {
     enable = true;
     shell =
-      if pkgs.stdenv.isDarwin
+      if pkgs.stdenv.hostPlatform.isDarwin
       then "/run/current-system/sw/bin/fish"
       else "${pkgs.fish}/bin/fish";
     terminal = "tmux-256color";
