@@ -42,6 +42,8 @@ let
       };
     };
 
+  sharedAgentsMd = builtins.readFile ./agents/AGENTS.md;
+
   agentsMd = ''
     # Pi Agent Instructions
 
@@ -51,7 +53,7 @@ let
       - `/skill:tech-spec` for concise, code-shaped specifications before larger edits.
       - `/skill:rex` when inspecting or controlling sibling panes, tabs, or dev servers inside Rex.
     - Respect project-local `AGENTS.md` and `.agents/skills/` when present.
-  '';
+  '' + "\n" + sharedAgentsMd;
 
   piAgentDir = "${config.home.homeDirectory}/.pi/agent";
   aperturePkgMarker = "${piAgentDir}/npm/node_modules/@aliou/pi-ts-aperture/package.json";

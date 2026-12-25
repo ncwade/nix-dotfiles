@@ -22,6 +22,7 @@ in
 {
   imports = [
     ../programs/retire-codex-customizations.nix
+    ../programs/agents.nix
     ../programs/ghostty.nix
     ../programs/pi.nix
     ../programs/zed.nix

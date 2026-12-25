@@ -21,6 +21,7 @@ in
 
 {
   imports = [
+    ../programs/agents.nix
     ../programs/ghostty.nix
     ../programs/pi.nix
     ../programs/zed.nix

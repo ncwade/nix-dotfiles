@@ -13,6 +13,7 @@ let
 in
 {
   imports = [
+    ../programs/agents.nix
     ../programs/fish.nix
     ../programs/pi.nix
     ../programs/starship.nix
